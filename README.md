@@ -1,7 +1,7 @@
 <h1 align="center">Benat Siraj Ahmed</h1>
 
 <p align="center">
-  <b>Data-driven software engineer in the making</b><br/>
+  <b>Aspiring data-driven software engineer</b><br/>
   Computer Science student at AIU · ALX Data Science graduate
 </p>
 
@@ -15,7 +15,7 @@
 
 ## About
 
-This is my personal portfolio. I'm working towards becoming a **data-driven software engineer**: someone who can analyse data, build models, and ship them inside real apps that people can use.
+This is my personal portfolio. I'm a Computer Science student aiming to become a **data-driven software engineer**: someone who can analyse data, build models, and ship them inside real apps that people can use.
 
 ## On the site
 
