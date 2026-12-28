@@ -1,39 +1,51 @@
-<h1 align="center">Benat Siraj Ahmed</h1>
+# Benat Siraj Ahmed: Portfolio (Vite + TypeScript)
 
-<p align="center">
-  <b>Aspiring data-driven software engineer</b><br/>
-  Computer Science student at AIU · ALX Data Science graduate
-</p>
+Dark, terminal-style portfolio in the same purple / pink / green theme as the GitHub profile.
+No UI framework: just Vite, TypeScript and hand-written CSS (about 40 KB in total).
 
-<p align="center">
-  <a href="https://benispec.github.io/BenSpec_ProfessionalPortfolio_1/"><img src="https://img.shields.io/badge/LIVE%20SITE-a855f7?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live site" /></a>
-  <a href="https://www.linkedin.com/in/benat-siraj-ahmed-b1084a380/"><img src="https://img.shields.io/badge/LINKEDIN-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:benatsiraj83@gmail.com"><img src="https://img.shields.io/badge/EMAIL-ec4899?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-</p>
+## Run it on your computer
 
----
+```bash
+npm install
+npm run dev        # opens http://localhost:5173
+npm run build      # creates the finished site in /dist
+npm run preview    # test the built site locally
+```
 
-## About
+Needs Node.js 18 or newer.
 
-This is my personal portfolio. I'm a Computer Science student aiming to become a **data-driven software engineer**: someone who can analyse data, build models, and ship them inside real apps that people can use.
+## Where to edit what
 
-## On the site
+| To change… | Edit this file |
+|---|---|
+| Email, GitHub, LinkedIn, resume links, analytics code, typing-effect roles | `src/config.ts` |
+| Projects (cards, filters, links) | `src/data/projects.ts` |
+| Skills | `src/data/skills.ts` |
+| Journey / timeline | `src/data/timeline.ts` |
+| Certificates everyone sees | `src/data/certificates.seed.ts` |
+| About text, hero text, section headings | `index.html` |
+| Colours, fonts, spacing | `src/styles/tokens.css` (and the other files in `src/styles/`) |
+| Photo | replace `public/images/profile-avatar.jpg` (a square head-and-shoulders crop works best) |
 
-- **Projects:** explainable AI (FingerBlood), data analysis and full-stack work
-- **Skills:** data analytics, data science, mobile and full-stack, design tools
-- **Journey:** education, programmes and internships
-- **Certificates:** courses and credentials I've completed
-- **Resume:** two versions (software and data analytics), shared on request through Google Drive
+## Publish it
 
-## Built with
+**Option A: simplest (no build tools needed).**
+Upload the contents of the ready-made site folder (`index.html`, `assets/`, `images/`, `favicon.svg`) to the root of your GitHub Pages repo. Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
 
-![Vite](https://img.shields.io/badge/Vite-a855f7?style=flat-square&logo=vite&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-ec4899?style=flat-square&logo=css3&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-34d399?style=flat-square&logo=githubpages&logoColor=white)
+**Option B: automatic builds.**
+Put this whole project in the repo, then Settings → Pages → Source: **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+Do not mix A and B in the same repo.
 
-This repository holds the finished site. The editable source is kept separately.
+## Analytics (GoatCounter)
 
-## Contact
+Create a free site at goatcounter.com, then put its code in `src/config.ts` (`goatcounterCode`). Leave it as `""` to switch analytics off. It does nothing on localhost.
 
-Email me at **benatsiraj83@gmail.com** or message me on LinkedIn. I'm open to internships and collaboration.
+## Certificates
+
+Click the lock icon in the Certificates section and enter the owner passcode.
+Certificates you add are saved in **your browser only**. To show them to everyone:
+1. Click **Export** in the admin panel.
+2. Copy the entries into `src/data/certificates.seed.ts`, and put each image in `public/images/`, pointing `image` at `assetUrl("images/your-file.png")`.
+3. Rebuild and publish.
+
+**Changing the passcode:** the code stores only a SHA-256 fingerprint of it (in `src/modules/certificates/admin.ts`). Run the one-liner in the comment above `ADMIN_PASSCODE_SHA256` in your browser console to get the fingerprint of a new passcode. This is a light deterrent on a static site, not real security. Never reuse a password from anywhere else.
